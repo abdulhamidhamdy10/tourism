@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Packages | Infinite Journey</title></head><body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script src="site.js"></script>
+<section style="padding-top:16vh"><h2>Trips and packages</h2><p style="margin-bottom:24px">Sample prices per person in EGP.</p><p id="none" hidden>No trip for this destination yet. <a href="packages.html" style="color:#c99a62">See all trips</a></p><div id="g" style="display:grid;gap:8vh"></div></section>
+<dialog id="d"><div id="info"></div><form id="book"><input name="n" required placeholder="Your name"><input name="p" type="tel" required placeholder="Phone number"><button style="color:#f3eee3">Email this request</button></form><button id="x" style="margin-top:10px">Close</button></dialog><script>
+const EMAIL="bookings@example.com";
+const T=[["Nile Kingdoms","Luxor and Aswan","luxor",5,"18,500","Nile cruise cabin",["Arrive in Luxor","Valley of the Kings and Karnak","Sail to Edfu","Kom Ombo and Aswan","Philae, then departure"]],
+["Water Villa Week","Maldives","maldives",7,"95,000","Water villa",["Arrival and transfer","Lagoon day","Snorkelling","Free day","Island visit","Sunset cruise","Departure"]],
+["Reef Escape","Sharm El Sheikh","redsea",4,"9,800","4-star resort",["Arrival","Ras Mohammed boat trip","Free beach day","Departure"]],
+["Two Continents","Turkey","turkey",6,"38,000","City hotel",["Arrive in Istanbul","Sultanahmet","Bosphorus cruise","Asian side","Free day","Departure"]],
+["Pyramid Weekend","Pyramids of Giza","giza",3,"7,200","Hotel in Giza",["Arrival","Pyramids and museum","Old Cairo, then departure"]]];
+const q=new URLSearchParams(location.search).get("q");const list=T.filter(t=>!q||t[1]==q);none.hidden=!!list.length;
+g.innerHTML=list.map((t,i)=>`<article class="ph" style="height:70vh;width:82%;margin-inline-${i%2?"start":"end"}:auto">${pic(t[2],t[1])}<span><b>${t[0]}</b>${t[1]}, ${t[3]} days, from EGP ${t[4]}<br><button data-i="${T.indexOf(t)}">View details</button></span></article>`).join("");
+let name="";g.onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const[n,p,k,days,price,stay,plan]=T[i];name=n;
+info.innerHTML=`<div class="ph" style="height:240px">${pic(k,p)}</div><h2>${n}</h2><p>${days} days in ${p}, from EGP ${price}. Stay: ${stay}.</p><h3>Daily itinerary</h3><ol style="padding-inline-start:20px">${plan.map(s=>`<li>${s}</li>`).join("")}</ol><h3>Included</h3><p>Accommodation, breakfast, transfers and listed tours.</p><h3>Not included</h3><p>Flights, visas, tips and personal spending.</p>`;d.showModal()};
+x.onclick=()=>d.close();book.onsubmit=e=>{e.preventDefault();const f=new FormData(book);location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(name)}&body=${encodeURIComponent(f.get("n")+" "+f.get("p"))}`};motion()</script>
+</body></html>
